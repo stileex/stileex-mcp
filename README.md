@@ -1,3 +1,5 @@
+<img src="icon-512.png" alt="Stileex" width="96" height="96" align="left">
+
 # Stileex MCP Server — Madagascar Economic Data for AI Agents
 
 Authoritative Madagascar economic data over the **Model Context Protocol (MCP)**: official **EUR/MGA** and **USD/MGA** reference exchange rates plus core central-bank indicators (policy rate, consumer price index / inflation, interbank rate, reserve-requirement ratio), all sourced from the **Banque centrale de Madagascar (BFM)**.
