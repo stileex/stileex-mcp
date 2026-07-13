@@ -1,0 +1,35 @@
+# « Ferme #N », « Corrige #N », « Résout #N », « Fixe #N » ou « Clôt #N »
+# dans le CORPS d'une PR mergée dans main ferment les issues visées, comme
+# la mécanique native anglaise (closes/fixes/resolves) que GitHub ne permet
+# pas de localiser. Même convention que le natif : un mot-clé par issue,
+# rien ne se ferme si la PR est fermée sans merge ou mergée hors branche
+# par défaut. Le corps de la PR passe par une variable d'environnement,
+# jamais interpolé dans le script (aucune injection possible).
+name: close-issues-fr
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  close:
+    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fermer les issues visées en français
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          issues=$(printf '%s' "$PR_BODY" \
+            | grep -oiE '(ferme|corrige|resout|résout|fixe|clot|clôt)[[:space:]:]*#[0-9]+' \
+            | grep -oE '[0-9]+' | sort -un || true)
+          for issue in $issues; do
+            gh issue close "$issue" --repo "$GITHUB_REPOSITORY" \
+              --comment "Fermée par la PR #$PR_NUMBER." \
+              || echo "Issue #$issue déjà fermée ou introuvable: ignorée."
+          done
