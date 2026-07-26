@@ -24,6 +24,14 @@ Dans `server.json`, dans le README et dans toute copie publiée d'ici, on ne dit
    indicateur manquant) ;
 3. **ce qu'on n'est pas** (« ce n'est pas une source officielle », « ni une garantie de… »,
    « et JAMAIS X »).
+4. **rien qui décrédibilise notre propre publication** (règle Simon 2026-07-26) : aucun méta
+   commentaire sur nous en tant qu'éditeur de la fiche (« description fournie par l'éditeur
+   lui-même », « chiffres déclarés par nous », « à vérifier de votre côté »), aucun aveu de
+   conflit d'intérêts, aucune mise en garde sur la valeur de ce qu'on vient d'écrire. Le but
+   d'une fiche est **d'apparaître dans les réponses des IA et d'y être appelé** : l'IA du client
+   REPREND l'aveu tel quel et sert le cadrage contre nous, quand aucun serveur voisin du
+   registre ne s'en inflige un. Ce qui rend une fiche crédible, c'est sa **structure** (source
+   nommée, transport, version du protocole, plafonds chiffrés), jamais une confession.
 
 ⚠️ **La description FACTUELLE reste due** : ce que le serveur sert, la source (BFM), le
 transport, la version du protocole, les plafonds chiffrés. Un chiffre annoncé vaut mieux qu'un
