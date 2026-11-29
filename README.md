@@ -4,7 +4,7 @@
 
 How much memory and CPU does a self-hosted application really need? This **Model Context Protocol (MCP)** server answers with figures measured on a bench: the memory to plan for the whole server, the smallest server size validated by a replay, and the working memory and CPU of the application at idle, under light use and under sustained use.
 
-Every figure comes from a measurement published at **[stileex.xyz/apps](https://stileex.xyz/apps)**, with the version of the application, the date and the version of the method. The data is open, under the **CC BY 4.0** license.
+Every figure comes from a measurement published at **[stileex.xyz/en/apps](https://stileex.xyz/en/apps)**, with the version of the application, the date and the version of the method. The data is open, under the **CC BY 4.0** license.
 
 This is a **remote, hosted MCP server**: connect your agent to the endpoint below, with no key.
 
@@ -12,7 +12,7 @@ This is a **remote, hosted MCP server**: connect your agent to the endpoint belo
 - **Registry name:** `xyz.stileex/measured-requirements`
 - **Transport:** Streamable HTTP, JSON-RPC 2.0 (MCP protocol `2025-06-18`)
 - **Sister API:** `GET https://api.stileex.xyz/v1/apps` and `/v1/apps/{slug}`
-- **Method:** https://stileex.xyz/method · **Open data:** https://stileex.xyz/data
+- **Method:** https://stileex.xyz/en/method · **Open data:** https://stileex.xyz/en/data
 
 ## Quick start
 
@@ -67,7 +67,7 @@ claude mcp add --transport http stileex https://mcp.stileex.xyz/mcp/requirements
 3. **Memory to plan**: the highest working memory peak of the whole server, system and Docker included, over every run and the first start, plus 25%.
 4. **Replayed at the smallest size**: the smallest server of a neutral scale (memory 512 MiB, 1, 2, 4, 8 or 16 GiB; 1, 2, 4 or 8 vCPU) that holds the memory to plan is confirmed by playing the sustained profile again at exactly that size.
 
-The method in full, versioned: https://stileex.xyz/method
+The method in full, versioned: https://stileex.xyz/en/method
 
 ## License
 
