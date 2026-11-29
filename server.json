@@ -3,9 +3,12 @@
   "name": "xyz.stileex/measured-requirements",
   "title": "Stileex measured server requirements",
   "description": "Measured RAM, CPU and smallest validated server size of self-hosted software. CC BY 4.0.",
-  "version": "1.1.0",
-  "websiteUrl": "https://stileex.xyz/apps",
+  "version": "1.1.1",
+  "websiteUrl": "https://stileex.xyz/en/apps",
   "remotes": [
-    { "type": "streamable-http", "url": "https://mcp.stileex.xyz/mcp/requirements" }
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.stileex.xyz/mcp/requirements"
+    }
   ]
 }
