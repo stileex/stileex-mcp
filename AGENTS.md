@@ -33,7 +33,7 @@ Dans `server.json`, dans le README et dans toute copie publiée d'ici, on ne dit
    registre ne s'en inflige un. Ce qui rend une fiche crédible, c'est sa **structure** (source
    nommée, transport, version du protocole, plafonds chiffrés), jamais une confession.
 
-⚠️ **La description FACTUELLE reste due** : ce que le serveur sert, la source (BFM), le
+⚠️ **La description FACTUELLE reste due** : ce que le serveur sert, la méthode et sa version, le
 transport, la version du protocole, les plafonds chiffrés. Un chiffre annoncé vaut mieux qu'un
 doute laissé à combler. La ligne est **décrire, jamais dévaluer**.
 
