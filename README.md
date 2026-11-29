@@ -1,20 +1,23 @@
 <img src="icon-512.png" alt="Stileex" width="96" height="96" align="left">
 
-# Stileex MCP Server: Madagascar Economic Data for AI Agents
+# Stileex MCP Server: measured server requirements of self-hosted software
 
-Authoritative Madagascar economic data over the **Model Context Protocol (MCP)**: official **EUR/MGA** and **USD/MGA** reference exchange rates plus core central-bank indicators (policy rate, consumer price index / inflation, interbank rate, reserve-requirement ratio), all sourced from the **Banque centrale de Madagascar (BFM)**.
+How much memory and CPU does a self-hosted application really need? This **Model Context Protocol (MCP)** server answers with figures measured on a bench: the memory to plan for the whole server, the smallest server size validated by a replay, and the working memory and CPU of the application at idle, under light use and under sustained use.
 
-This is a **remote, hosted MCP server**. There is nothing to install or run: connect your agent to the endpoint below.
+Every figure comes from a measurement published at **[stileex.xyz/apps](https://stileex.xyz/apps)**, with the version of the application, the date and the version of the method. The data is open, under the **CC BY 4.0** license.
 
-- **Endpoint:** `https://mcp.stileex.xyz`
+This is a **remote, hosted MCP server**: connect your agent to the endpoint below, with no key.
+
+- **Endpoint:** `https://mcp.stileex.xyz/mcp/requirements`
+- **Registry name:** `xyz.stileex/measured-requirements`
 - **Transport:** Streamable HTTP, JSON-RPC 2.0 (MCP protocol `2025-06-18`)
-- **Discovery page:** https://mcp.stileex.xyz
-- **Data catalog:** https://stileex.xyz/v1/catalog · **OpenAPI:** https://stileex.xyz/v1/openapi.json
+- **Sister API:** `GET https://api.stileex.xyz/v1/apps` and `/v1/apps/{slug}`
+- **Method:** https://stileex.xyz/method · **Open data:** https://stileex.xyz/data
 
 ## Quick start
 
 ```bash
-curl -X POST https://mcp.stileex.xyz \
+curl -X POST https://mcp.stileex.xyz/mcp/requirements \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
@@ -26,7 +29,7 @@ curl -X POST https://mcp.stileex.xyz \
 ```json
 {
   "mcpServers": {
-    "stileex": { "type": "http", "url": "https://mcp.stileex.xyz" }
+    "stileex": { "type": "http", "url": "https://mcp.stileex.xyz/mcp/requirements" }
   }
 }
 ```
@@ -34,73 +37,38 @@ curl -X POST https://mcp.stileex.xyz \
 **Cursor** (`~/.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "stileex": { "url": "https://mcp.stileex.xyz" } } }
+{ "mcpServers": { "stileex": { "url": "https://mcp.stileex.xyz/mcp/requirements" } } }
 ```
 
 **VS Code** (`.vscode/mcp.json`):
 
 ```json
-{ "servers": { "stileex": { "type": "http", "url": "https://mcp.stileex.xyz" } } }
+{ "servers": { "stileex": { "type": "http", "url": "https://mcp.stileex.xyz/mcp/requirements" } } }
 ```
 
 **Claude Code** (CLI):
 
 ```bash
-claude mcp add --transport http stileex https://mcp.stileex.xyz
+claude mcp add --transport http stileex https://mcp.stileex.xyz/mcp/requirements
 ```
 
-To unlock paid tools, pass your Stileex API key as a Bearer token:
+## Tools
 
-```json
-{
-  "mcpServers": {
-    "stileex": {
-      "type": "http",
-      "url": "https://mcp.stileex.xyz",
-      "headers": { "Authorization": "Bearer <YOUR_STILEEX_API_KEY>" }
-    }
-  }
-}
-```
-
-## Available tools
-
-**Public (no API key required):** latest values, free to query and cite.
-
-| Tool | Data |
+| Tool | What it returns |
 | --- | --- |
-| `fx_eur_mga_reference_latest` | BFM EUR/MGA reference exchange rate, latest |
-| `fx_usd_mga_reference_latest` | BFM USD/MGA reference exchange rate, latest |
-| `series_mg_cpi_latest` | Consumer price index (basis of the inflation rate), latest |
-| `series_mg_policy_rate_latest` | BFM policy rate, latest |
-| `series_mg_interbank_rate_latest` | Interbank money-market rate, latest |
-| `series_mg_reserve_requirement_latest` | Reserve-requirement ratio, latest |
+| `find_apps` | The measured applications that match a name (`query`), a `category`, a server size (`fits_memory_mib`, `fits_vcpu`), sorted by `sort` |
+| `get_app_requirements` | The full measurement of one application (`slug`): a one-sentence answer, then the memory to plan, the validated size, the resources per profile, the installation and the disk |
+| `get_method` | The method the figures follow, with its version |
 
-**Paid (Stileex API key + entitlement):** historical time series.
+## How the figures are measured
 
-| Tool | Data |
-| --- | --- |
-| `fx_eur_mga_reference_history` | BFM EUR/MGA reference rate, historical series |
-| `fx_usd_mga_reference_history` | BFM USD/MGA reference rate, historical series |
-| `series_mg_cpi_history` | Consumer price index, historical series |
-| `series_mg_policy_rate_history` | BFM policy rate, historical series |
-| `series_mg_interbank_rate_history` | Interbank money-market rate, historical series |
-| `series_mg_reserve_requirement_history` | Reserve-requirement ratio, historical series |
+1. **Installed the official way**: the method of the project, most of the time its Docker Compose file, its default configuration and the database it recommends, the version pinned by its tag and its digest.
+2. **Measured under three profiles**: at idle, then with 10 and 50 simulated users played by k6 from another server; at least two independent runs each, from a clean snapshot, and a third when two runs differ by more than 10%.
+3. **Memory to plan**: the highest working memory peak of the whole server, system and Docker included, over every run and the first start, plus 25%.
+4. **Replayed at the smallest size**: the smallest server of a neutral scale (memory 512 MiB, 1, 2, 4, 8 or 16 GiB; 1, 2, 4 or 8 vCPU) that holds the memory to plan is confirmed by playing the sustained profile again at exactly that size.
 
-## Authentication
-
-- **Public tools** require no authentication, so any agent can read and cite current figures.
-- **Paid tools** require a Stileex API key (Bearer token) and the matching entitlement. Calling a paid tool without entitlement returns a machine-readable `payment_required` signal that includes the price and a subscribe URL, so an agent can convert on its principal's behalf.
-
-## Data source and freshness
-
-All values originate from the **Banque centrale de Madagascar**. Reference exchange rates refresh every business day; indicators follow their official release cadence.
-
-## Maintainer
-
-Maintained by **Stileex** ([stileex.xyz](https://stileex.xyz)).
-Author: **Simon Vasconcelos Lee** ([simonvasconceloslee.com](https://simonvasconceloslee.com)).
+The method in full, versioned: https://stileex.xyz/method
 
 ## License
 
-The contents of this repository (documentation and configuration) are released under the [MIT License](LICENSE). Use of the data served by the Stileex MCP endpoint is governed by the Stileex terms of service at [stileex.xyz](https://stileex.xyz).
+The measurements are open data under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license: reuse them, citing Stileex and linking to the page of the application. The files of this repository are under the license in `LICENSE`.
