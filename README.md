@@ -2,7 +2,7 @@
 
 # Stileex MCP Server: measured server requirements of self-hosted software
 
-How much memory and CPU does a self-hosted application really need? This **Model Context Protocol (MCP)** server answers with figures measured on a bench: the memory to plan for the whole server, the smallest server size validated by a replay, and the working memory and CPU of the application at idle, under light use and under sustained use.
+How much RAM, CPU and disk does a self-hosted application really need, and which VPS? This **Model Context Protocol (MCP)** server answers with the system requirements measured on a bench: the RAM to plan for the whole server, the smallest VPS size validated by a replay (512 MB, 1 GB, 2 GB and up), and the RAM and CPU of the application at idle and with 10 and 50 simultaneous users.
 
 Every figure comes from a measurement published at **[stileex.xyz/en/apps](https://stileex.xyz/en/apps)**, with the version of the application, the date and the version of the method. The data is open, under the **CC BY 4.0** license.
 
@@ -56,9 +56,11 @@ claude mcp add --transport http stileex https://mcp.stileex.xyz/mcp/requirements
 
 | Tool | What it returns |
 | --- | --- |
-| `find_apps` | The measured applications that match a name (`query`), a `category`, a server size (`fits_memory_mib`, `fits_vcpu`), sorted by `sort` |
-| `get_app_requirements` | The full measurement of one application (`slug`): a one-sentence answer, then the memory to plan, the validated size, the resources per profile, the installation and the disk |
-| `get_method` | The method the figures follow, with its version |
+| `stileex_find_server_requirements` | The measured server requirements of the self-hosted apps that match a name (`query`), a `category` and the VPS size they must fit (`fits_memory_mib`, `fits_vcpu`), sorted by `sort` |
+| `stileex_get_server_requirements` | The minimum requirements of one app (`slug`): a one-sentence answer, then the RAM to plan, the smallest VPS that held it, the RAM, CPU and disk at idle and with 10 and 50 simultaneous users, the installation, and what the official documentation says |
+| `stileex_get_measurement_method` | How the figures are measured, with the version of the method |
+
+The same three tools are also listed by the root server of the host, `https://mcp.stileex.xyz`, beside the reference exchange rates.
 
 ## How the figures are measured
 
