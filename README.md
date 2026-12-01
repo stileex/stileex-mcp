@@ -60,7 +60,7 @@ claude mcp add --transport http stileex https://mcp.stileex.xyz/mcp/requirements
 | `stileex_get_server_requirements` | The minimum requirements of one app (`slug`): a one-sentence answer, then the RAM to plan, the smallest VPS that held it, the RAM, CPU and disk at idle and with 10 and 50 simultaneous users, the installation, and what the official documentation says |
 | `stileex_get_measurement_method` | How the figures are measured, with the version of the method |
 
-The same three tools are also listed by the root server of the host, `https://mcp.stileex.xyz`, beside the reference exchange rates.
+The same three tools also answer at the root address of the host, `https://mcp.stileex.xyz`.
 
 ## How the figures are measured
 
