@@ -71,6 +71,14 @@ The same three tools are also listed by the root server of the host, `https://mc
 
 The method in full, versioned: https://stileex.xyz/en/method
 
+## About Stileex
+
+Stileex publishes the measured server requirements of self-hosted software: the RAM, CPU and disk each application really uses, measured on a bench, and the smallest server it was validated on. Every figure carries the application version, the date and the method version, and the data is open, through its pages, a public API and an MCP server that AI assistants can call.
+
+Measured and validated on a [Simafri VPS Pro](https://www.simafri.com/en/vps/), and each page names the Simafri plan that holds the application.
+
+Website: https://stileex.xyz · Contact: contact@stileex.xyz
+
 ## License
 
 The measurements are open data under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license: reuse them, citing Stileex and linking to the page of the application. The files of this repository are under the license in `LICENSE`.
