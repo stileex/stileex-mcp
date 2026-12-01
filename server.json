@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "xyz.stileex/measured-requirements",
   "title": "Stileex measured server requirements",
-  "description": "Measured RAM, CPU and smallest validated server size of self-hosted software. CC BY 4.0.",
-  "version": "1.1.1",
+  "description": "Stileex measures how much RAM, CPU and disk self-hosted software really needs.",
+  "version": "1.1.2",
   "websiteUrl": "https://stileex.xyz/en/apps",
   "remotes": [
     {
