@@ -10,7 +10,8 @@ This is a **remote, hosted MCP server**: connect your agent to the endpoint belo
 
 - **Endpoint:** `https://mcp.stileex.xyz/mcp/requirements`
 - **Registry name:** `xyz.stileex/measured-requirements`
-- **Transport:** Streamable HTTP, JSON-RPC 2.0 (MCP protocol `2025-06-18`)
+- **Transport:** Streamable HTTP, JSON-RPC 2.0
+- **MCP protocol:** `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`
 - **Sister API:** `GET https://api.stileex.xyz/v1/apps` and `/v1/apps/{slug}`
 - **Method:** https://stileex.xyz/en/method · **Open data:** https://stileex.xyz/en/data
 
@@ -24,7 +25,9 @@ curl -X POST https://mcp.stileex.xyz/mcp/requirements \
 
 ## Client configuration
 
-**Claude Desktop** (`mcp.json`):
+**Claude** (web, desktop, mobile): in Settings, Connectors, add a custom connector and paste the endpoint.
+
+**Any client that reads an `mcp.json`**:
 
 ```json
 {
@@ -56,11 +59,11 @@ claude mcp add --transport http stileex https://mcp.stileex.xyz/mcp/requirements
 
 | Tool | What it returns |
 | --- | --- |
-| `stileex_find_server_requirements` | The measured server requirements of the self-hosted apps that match a name (`query`), a `category` and the VPS size they must fit (`fits_memory_mib`, `fits_vcpu`), sorted by `sort` |
-| `stileex_get_server_requirements` | The minimum requirements of one app (`slug`): a one-sentence answer, then the RAM to plan, the smallest VPS that held it, the RAM, CPU and disk at idle and with 10 and 50 simultaneous users, the installation, and what the official documentation says |
+| `stileex_find_server_requirements` | The measured server requirements of the self-hosted apps that match a name (`query`, however it is written: "rocket chat" finds Rocket.Chat), a `category` and the VPS size they must fit (`fits_memory_mib`, `fits_vcpu`), sorted by `sort` |
+| `stileex_get_server_requirements` | The minimum requirements of one app (`slug`, or its name): a one-sentence answer, then the RAM to plan, the smallest VPS that held it, the RAM, CPU and disk at idle and with 10 and 50 simultaneous users, the installation, and what the official documentation says |
 | `stileex_get_measurement_method` | How the figures are measured, with the version of the method |
 
-The same three tools also answer at the root address of the host, `https://mcp.stileex.xyz`.
+The same three tools also answer at the root address of the host, `https://mcp.stileex.xyz`. The server is open to assistants that run in a browser (CORS), and takes up to 300 messages per minute from one address.
 
 ## How the figures are measured
 
